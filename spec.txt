@@ -1,0 +1,63 @@
+##SPEC DO ANSIBLE##
+
+ansible-gataxy init nome_role - criar roles
+
+COMANDO PARA EXECUTAR A roles
+
+ansible-playbook -i inventario main.yml
+OUTRA FORMA DE EXECUÇÃO DO PLAYBOOK 
+ansible-playbook -i inventario main.yml --limit (grupo ou servidores especificos)
+
+#COMANDO PARA DESCOBRIR A VARIALVEL "ansible -i inventario serverk3s -m setup"
+
+ERAR CHAVES SSH KEYS
+
+Privada no servidor control do ansible ; publica para os demais servidores
+
+ssh-keygen -t rsa -b 2048
+CRIANDO VAMOS NA PASTA 
+ls .ssh/ id_rsa (privada) id_rsa.pub (publica)
+ssh-copy-id -i id_rsa user@IP
+
+##INSTALAÇÃO DO ANSIBLE DE ACESSO NA PLATAFORMA WINDOWS##
+
+##CRIAR EM VARS OU NO ARQUIVO DE INVENTARIO##
+ansible_user: localuser
+ansible_password: senha
+ansible_connection: winrm
+ansible_winrm_transport: basic
+
+#Comando interessante qd quiser buscar mais informações de comunicação com host
+ansible -i inventario all -m win_ping -vvv
+ansible-inventory -i inventario --list - verificar a ligação do arquivo inventario com outros arquivos
+# ansible -i inventario all -m win_ping -e "ansible_winrm_transport=basic" -vvvv  - comando a variavle de transporte no caso
+
+#Habilitar o winrm no windows - winrm quickconfig
+
+##DOMINITO AD##
+ansible_user: casa.local\usuario
+ansible_password: senha
+ansible_port: 5985 @comando para descobrir a porta no windows - winrm enumerate winrm/config/Listener
+ansible_connection: winrm
+ansible_winrm_transport: ntlm
+ansible_winrm_server_cert_validation: ignore
+
+##INSTALAR BIBBLIOTECA DO python3 NO LINUX##
+- ENTRAR NA LINHA DE COMANDO DO LINUX AMBIENTE python3
+  source /venv/bin/activate ; logo apos instalar a biblioteca 
+  pip install pywinrm>=0.2.2
+
+##INSTALAR WINRM VIA PWSHELL NO WINDOWS##
+@Arquivo localiza na pasta ansible - ConfiguireRemotingForAnsible.zip
+##Comando para executar no host windows - ansible all -i inventario -m win_ping 
+
+
+
+#Comando ansible-vault para criptografar arquivos sensiveis##
+
+#ansible-vault create o arquivo 
+#ansible-vault edit arquivo 
+#ansible-vault view arquivo 
+#ansible-vault encrypt o arquivo a ser criptografado ja criado 
+#ansible-vault decrypt o arquivo a ser descriptografado  
+#ansible-playbook -i inventario main.yml --ask-vault-pass - este comando qd criptografar arquivo de senha tem que passar esta paramentro para execução

@@ -1,0 +1,6 @@
+- name: Install de pacotes ptf win 
+  win_chocolatey:
+    name:
+    - putty
+    - notepadplusplus
+    state: present

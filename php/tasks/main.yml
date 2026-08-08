@@ -1,0 +1,4 @@
+---
+- name: Inslação do php
+  apt: name=php state=latest
+...

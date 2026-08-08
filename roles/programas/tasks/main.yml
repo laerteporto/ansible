@@ -1,0 +1,14 @@
+---
+
+- name: Ensure Temp directory exists
+  win_file:
+    path: C:\Temp
+    state: directory
+
+- name: Install de pacotes ptf win 
+  win_chocolatey:
+    name:
+    - putty
+    - notepadplusplus
+    - winrar
+    state: present
