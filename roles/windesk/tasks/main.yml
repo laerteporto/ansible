@@ -3,4 +3,5 @@
     name:
     - putty
     - notepadplusplus
+    - firefox
     state: present
