@@ -7,6 +7,7 @@ COMANDO PARA EXECUTAR A roles
 ansible-playbook -i inventario main.yml
 OUTRA FORMA DE EXECUÇÃO DO PLAYBOOK 
 ansible-playbook -i inventario main.yml --limit (grupo ou servidores especificos)
+ansible-playbook -i inventario main.yml --ask-vault-pass (comando para executar na criação do group_vars para mascarar a senha e criptografar com vault)
 
 #COMANDO PARA DESCOBRIR A VARIALVEL "ansible -i inventario serverk3s -m setup"
 
