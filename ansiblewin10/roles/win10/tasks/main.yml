@@ -1,0 +1,10 @@
+- name: Instalacao Windows com Chocolatey
+  #hosts: all
+  #gather_facts: no
+  chocolatey.chocolatey.win_chocolatey:
+     name: 
+     - chocolatey
+     - 7zip
+     - googlechrome
+     - git  
+     state: present

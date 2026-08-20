@@ -1,0 +1,34 @@
+#[servidores]
+#serverk3s ansible_host=192.168.4.105 ansible_user=user ansible_become=true ansible_become_method=sudo 
+
+[win2022]
+192.168.4.90
+
+#[fileserver:vars]
+#ansible_user= casa.local\laerte
+#ansible_password= 
+#ansible_port= 5985
+#ansible_connection= winrm
+#ansible_winrm_transport= ntlm
+#ansible_winrm_server_cert_validation= ignore
+
+#subgrupo
+#[filial_01:children]
+
+#maquina ansible_host=ipserver ansible_user=root ansible_password=senha ansible_port=222
+#[fileserver:vars]
+#ansible-user=user
+#ansible_password=
+#ansible_become=true
+#ansible_become_method=sudo
+#ansible_become_password=
+#ansible_python_interpreter=/usr/bin/python3
+
+##Comando ansible-vault para criptografar arquivos sensiveis##
+
+#ansible-vault create o arquivo 
+#ansible-vault edit arquivo 
+#ansible-vault view arquivo 
+#ansible-vault encrypt o arquivo a ser criptografado ja criado 
+#ansible-vault decrypt o arquivo a ser descriptografado  
+#ansible-playbook -i inventario main.yml --ask-vault-pass - este comando qd criptografar arquivo de senha tem que passar esta paramentro para execução

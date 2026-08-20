@@ -1,0 +1,23 @@
+- name: Instalando pacotes
+  apt:
+    name: "{{ pacotes }}"  #ESTA VARIALVEL ESTA DECLARADA NA PASTAS TASKS/VARS#
+    state: present
+  when: ansible_distribution == "Debian"
+
+##NESTE CONTEXTO SE FOR OUTRO DISTRO DIFERENTE ##
+#- name: Instalando pacotes
+ # yum:
+ #   name: "{{ pacotes }}"
+  #  state: present
+  #when: ansible_distribution == "CentOS" #COMANDO PARA DESCOBRIR A VARIALVEL "ansible -i inventario serverk3s -m setup"
+
+
+##ESTA OUTRA FORMA DE DECLARAR##
+    #apt:
+    #name:
+    # - vim
+    # - net-tools
+    # - telnet
+    # - nmap
+
+    #state: present
