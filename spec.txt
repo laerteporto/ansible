@@ -9,6 +9,19 @@ OUTRA FORMA DE EXECUÇÃO DO PLAYBOOK
 ansible-playbook -i inventario main.yml --limit (grupo ou servidores especificos)
 ansible-playbook -i inventario main.yml --ask-vault-pass (comando para executar na criação do group_vars para mascarar a senha e criptografar com vault)
 
+##COMANDOS IMPORTANES ANSIBLE PARA REMOÇÃO DE PACOTES REMOTAMENTE##
+#COMANDO PARA REMOVER#
+ansible -i inventario win2022 \
+-m chocolatey.chocolatey.win_chocolatey \
+-a "name=7zip state=absent" \
+--ask-vault-pass
+
+#COMANDO PARA VERIFICAR A LISTA DE PACOTES#
+ansible -i inventario win2022 \
+-m ansible.windows.win_command \
+-a "choco list" \
+--ask-vault-pass
+
 #COMANDO PARA DESCOBRIR A VARIALVEL "ansible -i inventario serverk3s -m setup"
 
 ERAR CHAVES SSH KEYS
